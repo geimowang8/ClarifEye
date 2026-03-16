@@ -1,0 +1,81 @@
+{
+  "version": "0.2",
+  "categories": {
+    "food": {
+      "potato_sprout": {
+        "if": [
+          "object == 'potato'",
+          "sprout_detected == true",
+          "sprout_confidence >= 0.75"
+        ],
+        "risk_level": "extreme",
+        "score_impact": 85,
+        "reason": "检测到发芽土豆，可能存在较高龙葵素风险",
+        "advice": [
+          "建议停止食用",
+          "避免仅切除芽眼后继续食用",
+          "妥善丢弃并清洁接触面"
+        ]
+      },
+      "moldy_produce": {
+        "if": [
+          "object in ['fruit','vegetable']",
+          "mold_confidence >= 0.7"
+        ],
+        "risk_level": "high",
+        "score_impact": 60,
+        "reason": "疑似霉变，存在变质与毒素风险",
+        "advice": [
+          "建议不要食用",
+          "与其他食材分开处理",
+          "清洁容器和台面"
+        ]
+      }
+    },
+    "kitchenware": {
+      "coating_damage": {
+        "if": [
+          "object in ['pan','pot']",
+          "coating_peeling_confidence >= 0.7"
+        ],
+        "risk_level": "high",
+        "score_impact": 55,
+        "reason": "疑似涂层破损，可能存在材料迁移风险",
+        "advice": [
+          "建议停止高温烹饪使用",
+          "考虑更换器具",
+          "避免金属铲进一步刮擦"
+        ]
+      },
+      "ceramic_crack": {
+        "if": [
+          "object in ['bowl','cup','plate']",
+          "crack_confidence >= 0.75"
+        ],
+        "risk_level": "medium",
+        "score_impact": 35,
+        "reason": "疑似出现裂纹，可能滋生细菌或加热后破裂",
+        "advice": [
+          "建议停用并复检",
+          "避免微波炉/高温环境继续使用"
+        ]
+      }
+    },
+    "consumer_goods": {
+      "packaging_anomaly": {
+        "if": [
+          "ocr_missing_fields >= 2",
+          "logo_inconsistency_score >= 0.65"
+        ],
+        "risk_level": "medium",
+        "score_impact": 40,
+        "reason": "包装信息不完整且标识一致性可疑",
+        "advice": [
+          "建议核验官方防伪信息",
+          "优先选择正规渠道购买",
+          "保留票据以便售后维权"
+        ]
+      }
+    }
+  }
+}
